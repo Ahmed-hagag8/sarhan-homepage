@@ -7,6 +7,8 @@ import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { useI18n } from '@/lib/i18n-context'
 import { cn } from '@/lib/utils'
 
+const PRIMARY_PHONE_NUMBER = '+33 7 51 21 89 00'
+const PRIMARY_PHONE_URL = 'tel:+33751218900'
 const WHATSAPP_NUMBER = '+20 113 328 9251'
 const WHATSAPP_URL = 'https://wa.me/201133289251'
 const EMAIL_ADDRESS = 'imex@sarhanco.com'
@@ -117,7 +119,36 @@ export function ConnectUs() {
 
               {/* Vertical Enhanced Connect Cards */}
               <div className="mt-5 space-y-3">
-                {/* 1. WhatsApp Card */}
+                {/* 1. Primary Phone Direct Card (Phone Only, Not WhatsApp) */}
+                <a
+                  href={PRIMARY_PHONE_URL}
+                  className={cn(
+                    'group flex items-center justify-between p-3.5 sm:p-4 rounded-2xl',
+                    'gf bg-card/90 border border-[var(--gold-border)] shadow-sm',
+                    'hover:-translate-y-0.5 hover:shadow-md hover:bg-accent/60 transition-all duration-300',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  )}
+                >
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <div className="arrow-chip flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105">
+                      <Phone className="h-6 w-6" />
+                    </div>
+                    <div className="flex flex-col text-start min-w-0">
+                      <span className="text-sm sm:text-base font-bold text-black dark:text-white tracking-tight">
+                        {t.contactBar.call}
+                      </span>
+                      <span className="text-xs sm:text-sm text-black/75 dark:text-white/75 font-mono truncate mt-0.5" dir="ltr">
+                        {PRIMARY_PHONE_NUMBER}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="arrow-chip flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-105">
+                    <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
+                  </div>
+                </a>
+
+                {/* 2. WhatsApp Card */}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
